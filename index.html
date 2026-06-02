@@ -3,312 +3,207 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Aryan Tech | نرخ و خزمەتگوزارییەکان</title>
+    <title>Kurd Agency | نرخ و خزمەتگوزارییەکان</title>
 
     <style>
-        :root {
-            --primary: #6366f1;
-            --secondary: #a855f7;
-            --accent: #22d3ee;
-            --bg: #030712;
-            --card-bg: rgba(30, 41, 59, 0.5);
-            --border: rgba(255, 255, 255, 0.1);
-        }
-
         * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
         
         body { 
-            background-color: var(--bg);
-            background-image: 
-                radial-gradient(circle at 0% 0%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
-                radial-gradient(circle at 100% 100%, rgba(168, 85, 247, 0.15) 0%, transparent 50%);
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            color: #f8fafc;
-            padding: 40px 15px;
+            background-color: #080c14;
+            background-image: radial-gradient(circle at 50% 0%, #131c33, transparent);
+            font-family: system-ui, -apple-system, sans-serif;
+            color: #f1f5f9;
+            padding: 20px 12px;
             line-height: 1.6;
-            min-height: 100vh;
         }
 
-        .container {
-            width: 100%;
-            max-width: 500px;
-            margin: 0 auto;
+        .container { width: 100%; max-width: 480px; margin: 0 auto; }
+
+        .brand-name {
+            font-size: 1.9rem; font-weight: 900; color: #fff; text-align: center;
+            margin-bottom: 25px; text-shadow: 0 2px 12px rgba(56, 189, 248, 0.25);
+        }
+        .brand-name span { color: #38bdf8; }
+
+        /* لۆگۆ و بەشی سەرەکی */
+        .main-selection { display: flex; flex-direction: column; gap: 15px; animation: fadeIn 0.5s ease; }
+        
+        .selection-title {
+            text-align: center; font-size: 1.2rem; font-weight: 800;
+            background: rgba(56, 189, 248, 0.1); padding: 15px;
+            border-radius: 15px; border: 1px solid rgba(56, 189, 248, 0.3); margin-bottom: 10px;
         }
 
-        /* Branding Section */
-        .header { text-align: center; margin-bottom: 40px; }
+        .select-btn {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 18px; border-radius: 18px; display: flex;
+            align-items: center; gap: 15px; cursor: pointer; transition: 0.3s;
+            color: #fff; text-decoration: none; font-weight: 700; font-size: 1.05rem;
+        }
+        .select-btn:hover { background: rgba(56, 189, 248, 0.1); border-color: #38bdf8; }
+        .select-btn svg { width: 30px; height: 30px; }
 
-        .brand-logo {
-            font-size: 2.5rem;
-            font-weight: 900;
-            background: linear-gradient(to right, var(--primary), var(--secondary));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            letter-spacing: -1px;
-            margin-bottom: 10px;
+        /* بەشی نرخەکان */
+        .price-section { display: none; animation: slideUp 0.4s ease; }
+        .price-section.active { display: block; }
+
+        .back-btn {
+            background: none; border: none; color: #38bdf8; font-weight: 700;
+            cursor: pointer; margin-bottom: 15px; display: flex; align-items: center; gap: 5px;
         }
 
-        .main-hero-card {
-            background: var(--card-bg);
-            backdrop-filter: blur(12px);
-            border: 1px solid var(--border);
-            padding: 25px;
-            border-radius: 24px;
-            text-align: center;
-            margin-bottom: 30px;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        .grid-container { display: flex; flex-direction: column; gap: 12px; }
+
+        .card {
+            background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 18px; padding: 16px; display: flex;
+            justify-content: space-between; align-items: center;
+            text-decoration: none; transition: 0.3s;
         }
-
-        .main-hero-card h1 {
-            font-size: 1.2rem;
-            font-weight: 700;
-            color: #fff;
-            margin-bottom: 15px;
-        }
-
-        /* Modern Tabs */
-        .tabs-wrapper {
-            display: flex;
-            gap: 10px;
-            overflow-x: auto;
-            padding-bottom: 20px;
-            scrollbar-width: none;
-        }
-        .tabs-wrapper::-webkit-scrollbar { display: none; }
-
-        .tab-trigger {
-            flex: 0 0 auto;
-            background: rgba(255,255,255,0.05);
-            border: 1px solid var(--border);
-            color: #94a3b8;
-            padding: 12px 20px;
-            border-radius: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .tab-trigger.active {
-            background: var(--primary);
-            color: white;
-            border-color: var(--primary);
-            box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
-        }
-
-        /* Content Sections */
-        .section-content { display: none; animation: slideUp 0.4s ease-out; }
-        .section-content.active { display: block; }
-
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .card-grid { display: flex; flex-direction: column; gap: 15px; }
-
-        /* Pricing Card Design */
-        .price-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            text-decoration: none;
-            transition: 0.3s;
-        }
-
-        .price-card:hover {
-            border-color: var(--accent);
-            background: rgba(255,255,255,0.08);
-            transform: scale(1.02);
-        }
-
-        .info-part { text-align: right; }
-        .info-part .title { display: block; font-weight: 800; font-size: 1.1rem; color: #fff; }
-        .info-part .sub { display: block; font-size: 0.85rem; color: #94a3b8; margin-top: 4px; }
-
-        .price-tag {
-            background: linear-gradient(135deg, rgba(34, 211, 238, 0.1), rgba(34, 211, 238, 0.2));
-            color: var(--accent);
-            padding: 10px 15px;
-            border-radius: 12px;
-            font-weight: 900;
-            font-size: 1rem;
-            border: 1px solid rgba(34, 211, 238, 0.3);
-            direction: ltr;
-        }
-
-        /* Notice Badges */
-        .notice {
-            padding: 15px;
-            border-radius: 16px;
-            font-size: 0.9rem;
-            margin: 20px 0;
-            background: rgba(245, 158, 11, 0.05);
-            border-right: 4px solid #f59e0b;
-            color: #fbbf24;
+        .card:hover { border-color: #38bdf8; transform: translateY(-2px); }
+        
+        .card-info { display: flex; flex-direction: column; flex-grow: 1; padding-left: 10px; }
+        .card-title { font-size: 1rem; font-weight: 900; color: #fff; }
+        .card-sub { font-size: 0.8rem; color: #94a3b8; }
+        
+        .card-price {
+            background: rgba(56, 189, 248, 0.1); color: #38bdf8;
+            padding: 8px 12px; border-radius: 12px; font-weight: 900;
+            white-space: nowrap; border: 1px solid rgba(56, 189, 248, 0.2);
+            direction: ltr; min-width: 100px; text-align: center;
         }
 
         .notice-red {
-            background: rgba(239, 68, 68, 0.05);
-            border-right: 4px solid #ef4444;
-            color: #fca5a5;
+            background: rgba(239, 68, 68, 0.1); border-right: 4px solid #ef4444;
+            padding: 12px; border-radius: 10px; font-size: 0.85rem; margin-top: 15px; color: #fca5a5;
         }
 
-        /* Payment UI */
-        .payment-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-        }
-        .pay-item {
-            background: rgba(255,255,255,0.03);
-            border: 1px solid var(--border);
-            padding: 20px;
-            border-radius: 20px;
-            text-align: center;
-            text-decoration: none;
-            color: #fff;
-            font-weight: 700;
-        }
-        .pay-number {
-            grid-column: span 2;
-            background: var(--primary);
-            padding: 15px;
-            border-radius: 15px;
-            font-size: 1.4rem;
-            font-weight: 900;
-            margin-top: 10px;
-            text-align: center;
-            letter-spacing: 2px;
-        }
-
-        .footer {
-            text-align: center;
-            margin-top: 50px;
-            font-size: 0.8rem;
-            color: #4b5563;
-        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
     </style>
 </head>
 <body>
 
     <div class="container">
-        <header class="header">
-            <div class="brand-logo">ARYAN TECH</div>
-            <div class="main-hero-card">
-                <h1>نرخ و خزمەتگوزارییەکانمان ببینە و داوا بکە</h1>
-                <p style="color: #94a3b8; font-size: 0.9rem;">بۆ هەر خزمەتگوزارییەک تەنها پەنجە لە کارتەکە بدە</p>
+        <div class="brand-name">KURD <span>AGENCY</span></div>
+
+        <div id="main-menu" class="main-selection">
+            <div class="selection-title">پێویستت بە کامە سپۆنسەری سۆشیاڵ میدیایە پەنجەی لێ بدە</div>
+            
+            <div class="select-btn" onclick="showPrices('tiktok-biz')">
+                <svg viewBox="0 0 24 24" fill="#fff"><path d="M19.59 6.69a4.836 4.836 0 0 1-3.23-1.22 4.851 4.851 0 0 1-1.22-3.23h-3.82v12.03a3.197 3.197 0 0 1-3.19 3.19 3.197 3.197 0 0 1-3.19-3.19 3.197 3.197 0 0 1 3.19-3.19c.29 0 .58.03.86.08V7.52a8.03 8.03 0 0 0-8.86 8c0 4.42 3.58 8 8 8s8-3.58 8-8V11.4c1.39 1 3.1 1.6 4.95 1.6v-3.82a4.843 4.843 0 0 1-3.4-2.49z"/></svg>
+                سپۆنسەری تیکتۆک بسنس (کار)
             </div>
-        </header>
 
-        <nav class="tabs-wrapper">
-            <button class="tab-trigger active" onclick="showTab(event, 'tk-biz')">تیکتۆک بزنس</button>
-            <button class="tab-trigger" onclick="showTab(event, 'tk-pers')">تیکتۆک شەخسی</button>
-            <button class="tab-trigger" onclick="showTab(event, 'meta')">فەیسبووک و ئینستا</button>
-            <button class="tab-trigger" onclick="showTab(event, 'snap')">سناپچات</button>
-            <button class="tab-trigger" onclick="showTab(event, 'pay')">پارەدان</button>
-        </nav>
-
-        <div id="tk-biz" class="section-content active">
-            <div class="card-grid">
-                <a href="https://wa.me/9647729585559?text=داواکاری تیکتۆک بزنس" class="price-card">
-                    <div class="info-part">
-                        <span class="title">١٥،٠٠٠ بۆ ٣٠،٠٠٠ بینەر</span>
-                        <span class="sub">بۆ کار و بزنس و فرۆشتن</span>
-                    </div>
-                    <div class="price-tag">15,000 IQD</div>
-                </a>
-                <a href="https://wa.me/9647729585559?text=داواکاری تیکتۆک بزنس" class="price-card">
-                    <div class="info-part">
-                        <span class="title">٥٠،٠٠٠ بۆ ٧٠،٠٠٠ بینەر</span>
-                        <span class="sub">بۆ کار و بزنس و فرۆشتن</span>
-                    </div>
-                    <div class="price-tag">35,000 IQD</div>
-                </a>
-                <a href="https://wa.me/9647729585559?text=داواکاری تیکتۆک بزنس" class="price-card">
-                    <div class="info-part">
-                        <span class="title">٧٠،٠٠٠ بۆ ١١٠،٠٠٠ بینەر</span>
-                        <span class="sub">بۆ کار و بزنس و فرۆشتن</span>
-                    </div>
-                    <div class="price-tag">45,000 IQD</div>
-                </a>
+            <div class="select-btn" onclick="showPrices('tiktok-pers')">
+                <svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                سپۆنسەری تیکتۆک شەخسی (ئاسایی)
             </div>
-            <div class="notice notice-red">تێبینی: ڕۆژی سپۆنسەرەکان بەپێی بودجە دیاری دەکرێت.</div>
-        </div>
 
-        <div id="tk-pers" class="section-content">
-            <div class="card-grid">
-                <a href="https://wa.me/9647729585559?text=داواکاری تیکتۆک شەخسی" class="price-card">
-                    <div class="info-part">
-                        <span class="title">١٥،٠٠٠ بۆ ٣٠،٠٠٠ بینەر</span>
-                        <span class="sub">پۆستی ئاسایی و شەخسی</span>
-                    </div>
-                    <div class="price-tag">12,000 IQD</div>
-                </a>
-                <a href="https://wa.me/9647729585559?text=داواکاری تیکتۆک شەخسی" class="price-card">
-                    <div class="info-part">
-                        <span class="title">٣٠،٠٠٠ بۆ ٥٠،٠٠٠ بینەر</span>
-                        <span class="sub">پۆستی ئاسایی و شەخسی</span>
-                    </div>
-                    <div class="price-tag">17,000 IQD</div>
-                </a>
+            <div class="select-btn" onclick="showPrices('meta-ads')">
+                <svg viewBox="0 0 24 24" fill="#1877f2"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                سپۆنسەری فەیسبوک و ئینستا گرام
+            </div>
+
+            <div class="select-btn" onclick="showPrices('snapchat-ads')">
+                <svg viewBox="0 0 24 24" fill="#fffc00"><path d="M12 2c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19.4c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l2.79-2.79C10.09 18.64 11.03 19 12 19c4.97 0 9-4.03 9-9 0-4.97-4.03-9-9-9zm0 15c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z"/></svg>
+                سپۆنسەری سناپچات
             </div>
         </div>
 
-        <div id="meta" class="section-content">
-            <div class="notice">ئەم سپۆنسەرە تایبەتە بە فرۆشتن و گەیشتن بە کڕیاری ڕاستەقینە.</div>
-            <div class="card-grid">
-                <a href="https://wa.me/9647729585559?text=داواکاری مێتا" class="price-card">
-                    <div class="info-part"><span class="title">٢،٥٠٠ بۆ ١٠،٠٠٠ بینەر</span></div>
-                    <div class="price-tag">10,000 IQD</div>
-                </a>
-                <a href="https://wa.me/9647729585559?text=داواکاری مێتا" class="price-card">
-                    <div class="info-part"><span class="title">٥،٠٠٠ بۆ ٢٠،٠٠٠ بینەر</span></div>
-                    <div class="price-tag">20,000 IQD</div>
-                </a>
-            </div>
+        <div id="price-view" class="price-section">
+            <button class="back-btn" onclick="goBack()">➔ گەڕانەوە بۆ پێشوو</button>
+            <div id="price-title" class="selection-title">کامە نرخت پێویستە پەنجەی لێبدە</div>
+            
+            <div id="price-list" class="grid-container">
+                </div>
         </div>
 
-        <div id="snap" class="section-content">
-            <div class="card-grid">
-                <a href="https://wa.me/9647729585559?text=داواکاری سناپچات" class="price-card">
-                    <div class="info-part">
-                        <span class="title">٢٠،٠٠٠ بۆ ٥٠،٠٠٠ بینەر</span>
-                        <span class="sub">دیاریکردنی تەمەن و شار</span>
-                    </div>
-                    <div class="price-tag">25,000 IQD</div>
-                </a>
-            </div>
-        </div>
-
-        <div id="pay" class="section-content">
-            <div class="payment-grid">
-                <div class="pay-item">FIB Bank</div>
-                <div class="pay-item">FastPay</div>
-                <div class="pay-item">Qi Card</div>
-                <div class="pay-item">NassWallet</div>
-                <div class="pay-number">0772 958 5559</div>
-            </div>
-        </div>
-
-        <footer class="footer">
-            ARYAN TECH ©️ 2026 | هەموو مافەکان پارێزراوە
-        </footer>
+        <div style="text-align: center; margin-top: 30px; font-size: 0.7rem; color: #444;">KURD AGENCY ©️ 2026</div>
     </div>
 
     <script>
-        function showTab(evt, tabId) {
-            const contents = document.getElementsByClassName("section-content");
-            for (let content of contents) content.classList.remove("active");
-            
-            const tabs = document.getElementsByClassName("tab-trigger");
-            for (let tab of tabs) tab.classList.remove("active");
+        const waNumber = "9647729585559";
+        
+        const data = {
+            'tiktok-biz': {
+                title: "نرخەکانی تیکتۆک بزنس",
+                items: 
+                    { t: "١٥،٠٠٠ بینەر بۆ ٣٠،٠٠٠ بینەر", s: "بۆ فرۆشتن و کار و بزنس", p: "15,000 IQD" },
+                 { t: "٣٠،٠٠٠  بینەر بۆ ٥٠،٠٠٠ بینەر", s: "بۆ فرۆشتن و کار و بزنس", p: "25,000 IQD" },
+                    { t: "٥٠،٠٠٠ بینەر بۆ ٧٠،٠٠٠ بینەر", s: "بۆ فرۆشتن و کار و بزنس", p: "35,000 IQD" },
+                    { t: "٧٠،٠٠٠ بینەر بۆ ١١٠،٠٠٠ بینەر", s: "بۆ فرۆشتن و کار و بزنس", p: "45,000 IQD" },
+                    { t: "١١٠،٠٠٠ بینەر بۆ ٢٠٠،٠٠٠ بینەر", s: "بۆ فرۆشتن و کار و بزنس", p: "55,000 IQD" }
+                ],
+                note: "تێبینی: لە تیکتۆک ناتوانرێت شار دیاری بکرێت بەڵام ئەتوانین وا بکەین بینەر کورد بن یان عەرەب."
+            },
+            'tiktok-pers': {
+                title: "نرخەکانی تیکتۆک شەخسی",
+                items: [
+                    { t: "١٥،٠٠٠ بینەر بۆ ٣٠،٠٠٠ بینەر", s: "پۆستی شەخسی و ئاسایی", p: "12,000 IQD" },
+                    { t: "٣٠،٠٠٠ بینەر بۆ ٥٠،٠٠٠ بینەر", s: "پۆستی شەخسی و ئاسایی", p: "17,000 IQD" },
+                    { t: "٥٠،٠٠٠ بینەر بۆ ٨٠،٠٠٠ بینەر", s: "پۆستی شەخسی و ئاسایی", p: "20,000 IQD" },
+                    { t: "٨٠،٠٠٠ بینەر بۆ ١٣٠،٠٠٠ بینەر", s: "پۆستی شەخسی و ئاسایی", p: "25,000 IQD" },
+                    { t: "١٣٠،٠٠٠ بینەر بۆ ٢٥٠،٠٠٠ بینەر", s: "پۆستی شەخسی و ئاسایی", p: "45,000 IQD" }
+                ],
+                note: "تێبینی: لایک و فۆڵۆو بە دەست ئەو کەسانەیە کە سپۆنسەرەکە ئەبینن."
+            },
+            'meta-ads': {
+                title: "نرخەکانی فەیسبووک و ئینستاگرام",
+                items: [
+                    { t: "٢،٥٠٠ بینەر بۆ ١٠،٠٠٠ بینەر", s: "تایبەت بە فرۆشتن و نامە", p: "10,000 IQD" },
+                    { t: "٣،٧٥٠ بینەر بۆ ١٥،٠٠٠ بینەر", s: "تایبەت بە فرۆشتن و نامە", p: "15,000 IQD" },
+                    { t: "٥٠،٠٠٠ بینەر بۆ ٢٠،٠٠٠ بینەر", s: "تایبەت بە فرۆشتن و نامە", p: "20,000 IQD" },
+                    { t: "٦،٢٥٠ بینەر بۆ ٢٥،٠٠٠ بینەر", s: "تایبەت بە فرۆشتن و نامە", p: "25,000 IQD" },
+                    { t: "٧،٥٠٠ بینەر بۆ ٣٠،٠٠٠ بینەر", s: "تایبەت بە فرۆشتن و نامە", p: "30,000 IQD" }
+                ],
+                note: "تێبینی: پێویستە ئینستاگرامەکەت بە پەیجی فەیسبووکەوە بەسترابێت."
+            },
+            'snapchat-ads': {
+                title: "نرخەکانی سناپچات",
+                items: [
+                    { t: "٢٠،٠٠٠ بینەر بۆ ٥٠،٠٠٠ بینەر", s: "دیاریکردنی تەمەن و ڕەگەز و شار", p: "25,000 IQD" },
+                    { t: "٢٤،٠٠٠ بینەر بۆ ٦٠،٠٠٠ بینەر", s: "دیاریکردنی تەمەن و ڕەگەز و شار", p: "30,000 IQD" },
+                    { t: "٢٨،٠٠٠ بینەر بۆ ٧٠،٠٠٠ بینەر", s: "دیاریکردنی تەمەن و ڕەگەز و شار", p: "35,000 IQD" },
+                    { t: "٣٢،٠٠٠ بینەر بۆ ٨٠،٠٠٠ بینەر", s: "دیاریکردنی تەمەن و ڕەگەز و شار", p: "40,000 IQD" },
+                    { t: "٣٦،٠٠٠ بینەر بۆ ٩٠،٠٠٠ بینەر", s: "دیاریکردنی تەمەن ڕەگەز و شار", p: "45,000 IQD" },
+                    { t: "٤٠،٠٠٠ بینەر بۆ ١٠٠،٠٠٠ بینەر", s: "دیاریکردنی تەمەن و ڕەگەز و شار", p: "50,000 IQD" }
+                ],
+                note: "تێبینی: بۆ سناپچات پێویستمان بە یوسەر و پاسۆرد دەبێت."
+            }
+        };
 
-            document.getElementById(tabId).classList.add("active");
-            evt.currentTarget.classList.add("active");
+        function showPrices(key) {
+            const menu = document.getElementById('main-menu');
+            const view = document.getElementById('price-view');
+            const list = document.getElementById('price-list');
+            
+            list.innerHTML = "";
+            const category = data[key];
+            
+            category.items.forEach(item => {
+                const msg = encodeURIComponent(`سڵاو ، داواکاری سپۆنسەرم هەیە:\nجۆر: ${category.title}\nبڕ: ${item.t}\nنرخ: ${item.p}`);
+                list.innerHTML += `
+                    <a href="https://wa.me/${waNumber}?text=${msg}" class="card">
+                        <div class="card-info">
+                            <span class="card-title">${item.t}</span>
+                            <span class="card-sub">${item.s}</span>
+                        </div>
+                        <div class="card-price">${item.p}</div>
+                    </a>
+                `;
+            });
+
+            list.innerHTML += `<div class="notice-red">${category.note}</div>`;
+            
+            menu.style.display = "none";
+            view.classList.add('active');
+        }
+
+        function goBack() {
+            document.getElementById('main-menu').style.display = "flex";
+            document.getElementById('price-view').classList.remove('active');
         }
     </script>
 </body>
